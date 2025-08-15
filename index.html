@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Collection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Book Collection</h1>
+
+        <!-- Form to Add a New Book -->
+        <h2>Add a New Book</h2>
+        <form action="/add" method="POST">
+            <label for="title">Book Title:</label>
+            <input type="text" id="title" name="title" required><br>
+
+            <label for="author">Author:</label>
+            <input type="text" id="author" name="author" required><br>
+
+            <label for="rating">Rating:</label>
+            <input type="number" id="rating" name="rating" step="0.1" required><br>
+
+            <label for="publisher">Publisher:</label>
+            <input type="text" id="publisher" name="publisher" required><br>
+
+            <label for="genres">Genres (comma separated):</label>
+            <input type="text" id="genres" name="genres" placeholder="e.g., Fantasy, Adventure" required><br>
+
+            <button type="submit">Add Book</button>
+        </form>
+
+        <!-- List of Books -->
+        <h2>All Books</h2>
+        <div class="book-list">
+            {% for book in books %}
+            <div class="book-item">
+                <h3>{{ book.title }} by {{ book.author }}</h3>
+                <p>Rating: {{ book.rating }}</p>
+                <p>Publisher: {{ book.publisher.name }}</p>
+<p>Genres:
+    {% for genre in book.genres %}
+        {{ genre.name }}{% if not loop.last %}, {% endif %}
+    {% endfor %}
+</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
